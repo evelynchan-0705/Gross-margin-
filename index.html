@@ -1120,9 +1120,9 @@
 
     <div class="status-bar" id="statusBanner">
       <div class="inline-flex" style="flex-wrap: wrap;">
-        <strong id="bannerOrderCode">T261007</strong>
+        <strong id="bannerOrderCode">T261008</strong>
         <span>／</span>
-        <span id="bannerTitle">台新銀行 · 2027年上半年 RL人力服務(8人)+切版28天</span>
+        <span id="bannerTitle">台新銀行 · 2027年台新PAY駐點可行性評估</span>
         <span class="badge badge-warn" id="bannerFormStatus">待審核</span>
         <span class="badge badge-ok" id="bannerFeasibilityStatus">已完成可行性評估</span>
       </div>
@@ -1135,11 +1135,11 @@
           <span class="badge badge-info" id="sec1ArrowBadge">▼ 展開</span>
           <h2>一、專案訂單管理</h2>
           <span class="sec1-compact-meta" id="sec1CompactSummary">
-            <span>負責人：陳威廷Timmy</span>
+            <span>負責人：陳威廷</span>
             <span>·</span>
-            <span>業務：未填</span>
+            <span>業務：詹嘉鈴</span>
             <span>·</span>
-            <span>期間：2027-01-01 ~ 2027-06-30</span>
+            <span>期間：2027-01-01 ~ 2027-12-31</span>
             <span>·</span>
             <span>外包倍率：1.15</span>
           </span>
@@ -1435,11 +1435,11 @@
       <div class="grid-4" style="margin-bottom:16px;">
         <div class="field contract-highlight-field">
           <label>合約報價金額（未稅，元）</label>
-          <input type="number" id="contractPreTax" min="0" step="1" value="7064000" oninput="onPreTaxChange();" />
+          <input type="number" id="contractPreTax" min="0" step="1" value="1485714" oninput="onPreTaxChange();" />
         </div>
         <div class="field contract-highlight-field">
           <label>合約報價金額（含稅，5%）</label>
-          <input type="number" id="contractInclTax" min="0" step="1" value="7417200" oninput="onInclTaxChange();" />
+          <input type="number" id="contractInclTax" min="0" step="1" value="1560000" oninput="onInclTaxChange();" />
         </div>
         <div class="field">
           <label>營業稅額（5%）</label>
@@ -1453,7 +1453,7 @@
               <button type="button" class="btn-danger" style="padding:2px 8px;font-size:0.76rem;" onclick="clearStampDuty()" title="刪除印花稅金額">刪除</button>
             </div>
           </div>
-          <input type="number" id="stampDuty" min="0" step="1" value="0" oninput="onStampDutyManualInput();" />
+          <input type="number" id="stampDuty" min="0" step="1" value="1486" oninput="onStampDutyManualInput();" />
           <div class="qty-sub" id="stampDutyHint" style="text-align:left;">自動估算：合約未稅 × 0.1%（可手動修改或點「刪除」）</div>
         </div>
       </div>
@@ -1507,6 +1507,7 @@
           </select>
         </div>
         <div class="inline-flex" style="flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('bonus', '業務獎金', 2)">＋ 業務獎金</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('marketing', '行銷費用 (1%)', 1)">＋ 行銷費用</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('dev_bonus', '績效-開發 (10%)', 10)">＋ 績效-開發</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('other_bonus', '績效-其他 (3%)', 3)">＋ 績效-其他</button>
@@ -1622,7 +1623,7 @@
 
       <div class="field" style="margin-top:16px;">
         <label>簽呈備註／風險說明</label>
-        <textarea id="remarks" rows="4" placeholder="填寫顧問廠商更換說明、駐點人力調度或特殊簽核條件...">依駐點成本表填入（2026/11/30）：台新銀行 2027年上半年 RL人力服務(8人)+切版28天，期間2027/01/01~06/30，訂單T261007，負責人陳威廷Timmy。分類：Band9 陳威廷Timmy 1人；Band6 陳民家Jason、林威廷Mike、顏毓陞James 3人；Band5 余哲至、蘇莉婷 2人；外包 何岡駿Gary（95,000×1.15=109,250/月）、黃昱翔Adam（115,000/月）2人；切版28天 成本196,000、售價224,000。駐點總成本7,421,500，總售價(未稅)7,064,000，利潤-357,500，GP -5.06%。圖片未列行銷/獎金/績效/印花稅，故業務獎金設0%、印花稅設0以對齊圖片總計；需要時可在表單中調整。</textarea>
+        <textarea id="remarks" rows="2" placeholder="填寫顧問廠商更換說明、駐點人力調度或特殊簽核條件..."></textarea>
       </div>
     </section>
 
@@ -1766,19 +1767,6 @@
     };
 
     const DEFAULT_MASTER_ORDERS = [
-      {
-        orderCode: "T261007",
-        customerName: "台新銀行",
-        projectName: "2027年上半年 RL人力服務(8人)+切版28天",
-        periodStart: "2027-01-01",
-        periodEnd: "2027-06-30",
-        projectOwner: "陳威廷Timmy",
-        salesOwner: "",
-        siteCode: "",
-        preTaxAmount: 7064000,
-        inclTaxAmount: 7417200,
-        status: "待審核"
-      },
       {
         orderCode: "T261003",
         customerName: "凱基銀行",
@@ -2456,28 +2444,21 @@
     }
 
     function initDefaultRows() {
-      const preTax = Math.max(0, parseNumber(document.getElementById("contractPreTax")?.value, 7064000));
-      // 依駐點成本圖片分類填入：單月報價模式，monthlyRate=月售價(未稅，外包為除以1.15前的輸入值，乘回1.15後為141,905/月)，monthlyCost=每月小計成本
+      const preTax = Math.max(0, parseNumber(document.getElementById("contractPreTax")?.value, 1485714));
       staffRows = [
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "陳威廷Timmy", type: "正職", band: "Band9", headcount: 1, dailyRate: 11000, unit: "單月報價", qtyMonths: 6, monthlyRate: 146666.6667, monthlyCost: 220000 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "陳民家Jason", type: "正職", band: "Band6", headcount: 1, dailyRate: 8000, unit: "單月報價", qtyMonths: 6, monthlyRate: 141904.7619, monthlyCost: 160000 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "林威廷Mike", type: "正職", band: "Band6", headcount: 1, dailyRate: 8000, unit: "單月報價", qtyMonths: 6, monthlyRate: 141904.7619, monthlyCost: 160000 }),
-        normalizeStaffRow({ id: uid(), group: "委外／顧問組", role: "外包 何岡駿Gary", type: "外包", band: "Custom", headcount: 1, dailyRate: 9000, unit: "單月報價", qtyMonths: 6, monthlyRate: 123395.4442, monthlyCost: 109250 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "顏毓陞James", type: "正職", band: "Band6", headcount: 1, dailyRate: 8000, unit: "單月報價", qtyMonths: 6, monthlyRate: 141904.7619, monthlyCost: 160000 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "余哲至", type: "正職", band: "Band5", headcount: 1, dailyRate: 7000, unit: "單月報價", qtyMonths: 6, monthlyRate: 141904.7619, monthlyCost: 140000 }),
-        normalizeStaffRow({ id: uid(), group: "委外／顧問組", role: "黃昱翔Adam", type: "外包", band: "Custom", headcount: 1, dailyRate: 9000, unit: "單月報價", qtyMonths: 6, monthlyRate: 123395.4442, monthlyCost: 115000 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "蘇莉婷", type: "正職", band: "Band5", headcount: 1, dailyRate: 7000, unit: "單月報價", qtyMonths: 6, monthlyRate: 141904.7619, monthlyCost: 140000 }),
-        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "切版28天", type: "正職", band: "Custom", headcount: 1, dailyRate: 7000, unit: "單月報價", qtyMonths: 1, monthlyRate: 224000, monthlyCost: 196000 })
+        normalizeStaffRow({ id: uid(), group: "駐點開發組", role: "資深系統工程師", type: "正職", band: "Band7", headcount: 1, dailyRate: 9000, unit: "日", months: 12, days: 30 }),
+        normalizeStaffRow({ id: uid(), group: "委外／顧問組", role: "Java技術顧問", type: "外包", band: "Band8", headcount: 1, dailyRate: 10000, unit: "日", months: 12, days: 30 })
       ];
 
       costItems = [
-        { id: uid(), kind: "standard", label: "人力費用 — Band9 陳威廷Timmy", vendor: "", headcountMode: "number", headcountVal: 1, customHeadcount: 1, unit: "人", unitPrice: 220000, months: 6, durationUnit: "人月" },
-        { id: uid(), kind: "standard", label: "人力費用 — Band6 陳民家Jason／林威廷Mike／顏毓陞James", vendor: "", headcountMode: "number", headcountVal: 3, customHeadcount: 1, unit: "人", unitPrice: 160000, months: 6, durationUnit: "人月" },
-        { id: uid(), kind: "standard", label: "人力費用 — Band5 余哲至／蘇莉婷", vendor: "", headcountMode: "number", headcountVal: 2, customHeadcount: 1, unit: "人", unitPrice: 140000, months: 6, durationUnit: "人月" },
-        { id: uid(), kind: "standard", label: "人力費用 — 外包 何岡駿Gary (95,000×1.15)", vendor: "", headcountMode: "number", headcountVal: 1, customHeadcount: 1, unit: "人", unitPrice: 109250, months: 6, durationUnit: "人月" },
-        { id: uid(), kind: "standard", label: "人力費用 — 外包 黃昱翔Adam", vendor: "", headcountMode: "number", headcountVal: 1, customHeadcount: 1, unit: "人", unitPrice: 115000, months: 6, durationUnit: "人月" },
-        { id: uid(), kind: "custom", label: "切版28天", vendor: "", headcountMode: "number", headcountVal: 1, customHeadcount: 1, unit: "式", unitPrice: 196000, months: 1, durationUnit: "式" },
-        { id: uid(), kind: "bonus", label: "業務獎金", vendor: "", headcountMode: "number", headcountVal: 1, customHeadcount: 1, unit: "式", bonusRatePercent: 0, bonusAmount: 0, bonusManualOverride: true, unitPrice: 0, months: 1, durationUnit: "式" }
+        { id: uid(), kind: "standard", label: "人力費用 — PM", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "人", unitPrice: 85000, months: 0, durationUnit: "人月" },
+        { id: uid(), kind: "standard", label: "人力費用 — SA", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "人", unitPrice: 85000, months: 0, durationUnit: "人月" },
+        { id: uid(), kind: "standard", label: "人力費用 — PG", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "人", unitPrice: 70000, months: 12, durationUnit: "人月" },
+        { id: uid(), kind: "consultant", label: "顧問費用", vendor: "悅慶", headcountMode: "select", headcountVal: 1, customHeadcount: 2, unit: "式", unitPrice: 105000, months: 12, durationUnit: "月" },
+        { id: uid(), kind: "standard", label: "管理費用", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "月", unitPrice: 35000, months: 12, durationUnit: "月" },
+        createPercentFeeRow("marketing", "行銷費用 (1%)", 1, preTax),
+        createPercentFeeRow("dev_bonus", "績效-開發 (10%)", 10, preTax),
+        createPercentFeeRow("other_bonus", "績效-其他 (3%)", 3, preTax)
       ];
     }
 
@@ -2497,26 +2478,21 @@
 
     function ensureSalesBonusCostItem(preTaxAmount = null) {
       if (!Array.isArray(costItems)) costItems = [];
-      let bonusItem = costItems.find((c) => c && (c.kind === "bonus" || c.label === "業務獎金"));
+      const bonusItem = costItems.find((c) => c && (c.kind === "bonus" || c.label === "業務獎金"));
+      if (!bonusItem) return null;
       const basePreTax = preTaxAmount !== null
         ? Math.max(0, parseNumber(preTaxAmount, 0))
         : Math.max(0, parseNumber(document.getElementById("contractPreTax")?.value, 0));
-
-      if (!bonusItem) {
-        bonusItem = createPercentFeeRow("bonus", "業務獎金", 2, basePreTax);
-        costItems.push(bonusItem);
+      bonusItem.kind = "bonus";
+      bonusItem.label = "業務獎金";
+      if (bonusItem.bonusRatePercent === undefined || bonusItem.bonusRatePercent === null || bonusItem.bonusRatePercent === "") {
+        bonusItem.bonusRatePercent = 2;
+      }
+      if (!bonusItem.bonusManualOverride) {
+        const rate = Math.max(0, parseNumber(bonusItem.bonusRatePercent, 0));
+        bonusItem.bonusAmount = Math.round(basePreTax * (rate / 100));
       } else {
-        bonusItem.kind = "bonus";
-        bonusItem.label = "業務獎金";
-        if (bonusItem.bonusRatePercent === undefined || bonusItem.bonusRatePercent === null || bonusItem.bonusRatePercent === "") {
-          bonusItem.bonusRatePercent = 2;
-        }
-        if (!bonusItem.bonusManualOverride) {
-          const rate = Math.max(0, parseNumber(bonusItem.bonusRatePercent, 0));
-          bonusItem.bonusAmount = Math.round(basePreTax * (rate / 100));
-        } else {
-          bonusItem.bonusAmount = Math.max(0, parseNumber(bonusItem.bonusAmount, 0));
-        }
+        bonusItem.bonusAmount = Math.max(0, parseNumber(bonusItem.bonusAmount, 0));
       }
       return bonusItem;
     }
@@ -5333,15 +5309,10 @@
       initDefaultRows();
       renderOptionManagers();
       refreshOrderLookupUI();
-      applySample("T261007");
-      document.getElementById("fillDate").value = "2026-11-30";
-      document.getElementById("stampDuty").value = 0;
-      stampDutyManualOverride = true;
+      applySample("T261008");
       renderStaffTable();
       renderCostItems();
-      // 圖片未列印花稅，維持 $0 以對齊 GP -5.06%（可點「重算 0.1%」恢復）
-      document.getElementById("stampDuty").value = 0;
-      stampDutyManualOverride = true;
+      autoCalcStampDuty(true);
       renderSavedRecords();
       recalculateAll();
       applyCommaFormattingToInputs(document);
