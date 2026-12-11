@@ -1507,7 +1507,6 @@
           </select>
         </div>
         <div class="inline-flex" style="flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('bonus', '業務獎金', 2)">＋ 業務獎金</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('marketing', '行銷費用 (1%)', 1)">＋ 行銷費用</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('dev_bonus', '績效-開發 (10%)', 10)">＋ 績效-開發</button>
           <button type="button" class="btn-soft cost-edit-mode-only" onclick="addPresetPercentFee('other_bonus', '績效-其他 (3%)', 3)">＋ 績效-其他</button>
@@ -2456,6 +2455,7 @@
         { id: uid(), kind: "standard", label: "人力費用 — PG", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "人", unitPrice: 70000, months: 12, durationUnit: "人月" },
         { id: uid(), kind: "consultant", label: "顧問費用", vendor: "悅慶", headcountMode: "select", headcountVal: 1, customHeadcount: 2, unit: "式", unitPrice: 105000, months: 12, durationUnit: "月" },
         { id: uid(), kind: "standard", label: "管理費用", vendor: "", headcountMode: "number", headcountVal: 0, customHeadcount: 1, unit: "月", unitPrice: 35000, months: 12, durationUnit: "月" },
+        createPercentFeeRow("bonus", "業務獎金", 2, preTax),
         createPercentFeeRow("marketing", "行銷費用 (1%)", 1, preTax),
         createPercentFeeRow("dev_bonus", "績效-開發 (10%)", 10, preTax),
         createPercentFeeRow("other_bonus", "績效-其他 (3%)", 3, preTax)
@@ -2478,21 +2478,26 @@
 
     function ensureSalesBonusCostItem(preTaxAmount = null) {
       if (!Array.isArray(costItems)) costItems = [];
-      const bonusItem = costItems.find((c) => c && (c.kind === "bonus" || c.label === "業務獎金"));
-      if (!bonusItem) return null;
+      let bonusItem = costItems.find((c) => c && (c.kind === "bonus" || c.label === "業務獎金"));
       const basePreTax = preTaxAmount !== null
         ? Math.max(0, parseNumber(preTaxAmount, 0))
         : Math.max(0, parseNumber(document.getElementById("contractPreTax")?.value, 0));
-      bonusItem.kind = "bonus";
-      bonusItem.label = "業務獎金";
-      if (bonusItem.bonusRatePercent === undefined || bonusItem.bonusRatePercent === null || bonusItem.bonusRatePercent === "") {
-        bonusItem.bonusRatePercent = 2;
-      }
-      if (!bonusItem.bonusManualOverride) {
-        const rate = Math.max(0, parseNumber(bonusItem.bonusRatePercent, 0));
-        bonusItem.bonusAmount = Math.round(basePreTax * (rate / 100));
+
+      if (!bonusItem) {
+        bonusItem = createPercentFeeRow("bonus", "業務獎金", 2, basePreTax);
+        costItems.push(bonusItem);
       } else {
-        bonusItem.bonusAmount = Math.max(0, parseNumber(bonusItem.bonusAmount, 0));
+        bonusItem.kind = "bonus";
+        bonusItem.label = "業務獎金";
+        if (bonusItem.bonusRatePercent === undefined || bonusItem.bonusRatePercent === null || bonusItem.bonusRatePercent === "") {
+          bonusItem.bonusRatePercent = 2;
+        }
+        if (!bonusItem.bonusManualOverride) {
+          const rate = Math.max(0, parseNumber(bonusItem.bonusRatePercent, 0));
+          bonusItem.bonusAmount = Math.round(basePreTax * (rate / 100));
+        } else {
+          bonusItem.bonusAmount = Math.max(0, parseNumber(bonusItem.bonusAmount, 0));
+        }
       }
       return bonusItem;
     }
